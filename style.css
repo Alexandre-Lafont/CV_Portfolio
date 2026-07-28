@@ -2,8 +2,100 @@
     filter: brightness(0) invert(1);
 }
 
+.fill-green svg {
+    color: #198754 !important;
+}
+
 .glow-border {
     -webkit-box-shadow:0px 0px 15px 5px #198754;
     -moz-box-shadow: 0px 0px 15px 5px #198754;
     box-shadow: 0px 0px 15px 5px #198754;
+}
+
+.upscale {
+    transition: transform 0.5s ease, background-color 0.2s ease;
+}
+
+.upscale:hover {
+    transform: scale(1.03);
+}
+
+.green-upscale {
+    transition: transform 0.5s ease, background-color 0.2s ease;
+}
+
+.green-upscale:hover {
+    transform: scale(1.03);
+    background-color: #198754 !important;
+}
+
+.bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: -1;
+    animation: floatGlow-1 10s ease-in-out infinite alternate;
+}
+
+.bg-glow-1 {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    left: 5%;
+    background: #00ff88;
+}
+
+.bg-glow-2 {
+    width: 400px;
+    height: 400px;
+    top: 10%;
+    left: 15%;
+    background: #00ff88;
+    animation: floatGlow-2 10s ease-in-out infinite alternate;
+}
+
+@keyframes floatGlow-1 {
+    0% {
+        transform: translate(0px, 0px);
+    }
+
+    25% {
+        transform: translate(59vh, 8vh);
+    }
+
+    50% {
+        transform: translate(68vh, 15vh);
+    }
+
+    75% {
+        transform: translate(8vh, 69vh);
+    }
+
+    100% {
+        transform: translate(0px, 0px);
+    }
+}
+
+@keyframes floatGlow-2 {
+    0% {
+        transform: translate(0px, 0px);
+    }
+
+    25% {
+        transform: translate(67vh, 18vh);
+    }
+
+    50% {
+        transform: translate(58vh, 41vh);
+    }
+
+    75% {
+        transform: translate(15vh, 34vh);
+    }
+
+    100% {
+        transform: translate(0px, 0px);
+    }
 }

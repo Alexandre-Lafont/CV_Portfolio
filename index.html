@@ -5,17 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV/Portfolio Lafont Alexandre</title>
+    <link rel="icon" type="image" href="/assets/png/photo-profile-Alexandre-Lafont.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="bg-black min-vh-100 text-light">
 
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
 <nav class="d-flex p-3 navbar sticky-top">
-    <button class="btn btn-success d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideMenu" aria-controls="sideMenu">
-        <img src="assets/svg/list.svg" alt="Menu">
-        Menu
+    <button class="btn btn-success d-inline-flex align-items-center gap-2 me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideMenu" aria-controls="sideMenu">
+        <i class="bi bi-list"></i> Menu
     </button>
+
+    <div class="progress flex-grow-1" style="height: 20px;">
+        <div id="scroll-progress" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+    </div>
 </nav>
 
 <nav class="offcanvas offcanvas-start bg-black text-light rounded-end-4" tabindex="-1" id="sideMenu" aria-labelledby="sideMenuLabel" data-bs-backdrop="true" data-bs-scroll="false" style="--bs-offcanvas-width: 18rem;"> 
@@ -33,42 +41,35 @@
 
             <li class="nav-item btn btn-outline-success glow-border" type="button" data-toggle="button" aria-pressed="false" auto-complete="off"> 
                 <a href="#Accueil" class="nav-link menu-link d-flex align-items-center text-white" aria-current="page" data-bs-toggle="tooltip" data-bs-placement="right" aria-label="Accueil" data-bs-original-title="Accueil"> 
-                    <img src="assets/svg/house-fill.svg" alt="house-fill" width="24" height="24">
+                    <i class="bi bi-house-door-fill"></i>
                     <p class="mb-0 ms-4">Accueil</p>
                 </a> 
             </li> 
 
             <li class="nav-item btn btn-outline-success glow-border" type="button"> 
                 <a href="#A propos" class="nav-link menu-link d-flex align-items-center text-white" data-bs-toggle="tooltip" data-bs-placement="right" aria-label="A propos" data-bs-original-title="A propos"> 
-                    <img src="assets/svg/person-fill.svg" alt="person-fill" width="24" height="24">
-                    <p class="mb-0 ms-4">A propos</p>
+                    <i class="bi bi-person-fill"></i>
+                    <p class="mb-0 ms-4">A propos de moi</p>
                 </a>
             </li>
 
             <li class="nav-item btn btn-outline-success glow-border" type="button"> 
                 <a href="#Compétences" class="nav-link menu-link d-flex align-items-center text-white" data-bs-toggle="tooltip" data-bs-placement="right" aria-label="Compétences" data-bs-original-title="Compétences"> 
-                    <img src="assets/svg/check-circle-fill.svg" alt="check-circle-fill" width="24" height="24">
-                    <p class="mb-0 ms-4">Compétences</p>
+                    <i class="bi bi-check-circle-fill"></i>
+                    <p class="mb-0 ms-4">Mon parcours et mes compétences</p>
                 </a>
             </li>
 
             <li class="nav-item btn btn-outline-success glow-border" type="button"> 
                 <a href="#Projets" class="nav-link menu-link d-flex align-items-center text-white" data-bs-toggle="tooltip" data-bs-placement="right" aria-label="Projets" data-bs-original-title="Projets"> 
-                    <img src="assets/svg/folder-fill.svg" alt="folder-fill" width="24" height="24">
+                    <i class="bi bi-folder-fill"></i>
                     <p class="mb-0 ms-4">Projets</p>
                 </a>
             </li>
 
             <li class="nav-item btn btn-outline-success glow-border" type="button"> 
-                <a href="#Formations" class="nav-link menu-link d-flex align-items-center text-white" data-bs-toggle="tooltip" data-bs-placement="right" aria-label="Formations" data-bs-original-title="Formations"> 
-                    <img src="assets/svg/mortarboard-fill.svg" alt="mortarboard-fill" width="24" height="24">
-                    <p class="mb-0 ms-4">Formations</p>
-                </a>
-            </li>
-
-            <li class="nav-item btn btn-outline-success glow-border" type="button"> 
                 <a href="#Contact" class="nav-link menu-link d-flex align-items-center text-white" data-bs-toggle="tooltip" data-bs-placement="right" aria-label="Contact" data-bs-original-title="Contact"> 
-                    <img src="assets/svg/telephone-fill.svg" alt="telephone-fill" width="24" height="24">
+                    <i class="bi bi-telephone-fill"></i>
                     <p class="mb-0 ms-4">Contact</p>
                 </a>
             </li>
@@ -76,80 +77,104 @@
     </div>
 </nav>
 
-<main class="p-4 icons-white">
+<main class="p-4">
 
-    <section id="Accueil" class="pb-5">
-        <p>Bonjour, je suis</p>
-        <h1 class="text-success">Alexandre Lafont.</h1>
-        <p class="h2">Étudiant en Développement Web et Web Mobile</p>
+    <section id="Accueil" class="pb-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
+        <div>
+            <p>Bonjour, je suis</p>
+            <h1 class="text-success"><strong>Alexandre Lafont</strong>.</h1>
+            <h2>Étudiant en Développement Web et Web Mobile + IA</h2>
+            <p>
+                Je suis diplômé d'un baccalauréat STL (Sciences et Techniques de Laboratoire) 
+                et ayant des expériences professionnelles variées, <strong>je souhaite aujourd’hui 
+                m’orienter vers le domaine de l’informatique et particulièrement celui du 
+                développement.</strong> Mon parcours atypique m’a permis d’acquérir de la 
+                polyvalence, de l’autonomie et une capacité d’adaptation. Je suis capable 
+                d'apprendre et d'appliquer rapidement de nouvelles connaissances.
+            </p>
+        </div>
+
+        <div class="glow-border rounded-circle p-2 mx-auto d-block">
+            <img src="/assets/png/photo-profile-Alexandre-Lafont.png" alt="Alexandre Lafont" width="200" height="200" class="rounded-circle rounded mx-auto d-block">
+        </div>
     </section>
 
     <section id="A propos">
-        <h2 class="text-success">A propos de moi</h2>
+        <h2 class="text-success"><strong>A propos de moi</strong></h2>
         <p>
-            Je suis actuellement en formation de <strong class="text-success">Développement Web et Web Mobile</strong> 
+            Je suis actuellement en formation de <strong class="text-success">Développement Web et Web Mobile + IA</strong> 
             en distanciel au sein du centre de formation de Studi.<br>
             J'aime les défis, concevoir et transformer des idées en projets concrets.
         </p>
 
-        <div class="container border border-success glow-border rounded py-4 my-4 bg-dark bg-opacity-50">
+        <div class="container border-success glow-border rounded py-4 my-4 bg-dark bg-opacity-50 upscale">
             <h3 class="pb-3">Mes qualités:</h3>
             <div class="row justify-content-between g-3 border-bottom border-light pb-4 mb-3">
-                <div class="col col-md-3 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
-                    <img src="assets/svg/rocket-takeoff-fill.svg" alt="rocket-takeoff-fill" width="30" height="30">
+                <div class="col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale">
+                    <i class="bi bi-rocket-takeoff-fill h3 m-0"></i>
                     <h4 class="mb-0">Curieux</h4>
                 </div>
 
-                <div class="col col-md-3 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
-                    <img src="assets/svg/lightning-charge-fill.svg" alt="lightning-charge-fill" width="30" height="30">
+                <div class="col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale">
+                    <i class="bi bi-lightning-charge-fill h3 m-0"></i>
                     <h4 class="mb-0">Motivé</h4>
                 </div>
 
-                <div class="col col-md-3 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
-                    <img src="assets/svg/tools.svg" alt="tools" width="30" height="30">
+                <div class="col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale">
+                    <i class="bi bi-tools h3 m-0"></i>
                     <h4 class="mb-0">Polyvalence</h4>
                 </div>
 
-                <div class="col col-md-3 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
-                    <img src="assets/svg/clock-fill.svg" alt="clock-fill" width="30" height="30">
+                <div class="col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale">
+                    <i class="bi bi-clock-fill h3 m-0"></i>
                     <h4 class="mb-0">Patience</h4>
                 </div>
 
-                <div class="col col-md-3 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
-                    <img src="assets/svg/thermometer-snow.svg" alt="thermometer-snow" width="30" height="30">
+                <div class="col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale">
+                    <i class="bi bi-thermometer-snow h3 m-0"></i>
                     <h4 class="mb-0">Sang-froid</h4>
                 </div>
 
-                <div class="col col-md-3 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
-                    <img src="assets/svg/brush-fill.svg" alt="brush-fill" width="30" height="30">
+                <div class="col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale">
+                    <i class="bi bi-brush-fill h3 m-0"></i>
                     <h4 class="mb-0">Créativité</h4>
                 </div>
             </div>
 
             <h3 class="pb-3">Mes centres d'intérêt:</h3>
             <div class="row justify-content-between g-3">
-                <div class="col col-md-3 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
-                    <img src="assets/svg/controller.svg" alt="controller" width="30" height="30">
+                <div class="btn dropdown-toggle dropdown-toggle-split col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale text-white" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-controller h3 m-0"></i>
                     <h4 class="mb-0">Jeux vidéo</h4>
                 </div>
-
-                <div class="col col-md-3 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
-                    <img src="assets/svg/camera-reels-fill.svg" alt="camera-reels-fill" width="30" height="30">
-                    <h4 class="mb-0">Films</h4>
+                <div class="dropdown-menu bg-dark w-auto" aria-labelledby="dropdownMenuButton">
+                    <a class="dropdown-item text-success" href="https://elderscrolls.bethesda.net/fr-FR/skyrim10" target="_blank">The Elder Scrolls V: Skyrim</a>
+                    <a class="dropdown-item text-success" href="https://www.playruneterra.com/" target="_blank">Legends of Runeterra</a>
+                    <a class="dropdown-item text-success" href="https://www.ubisoft.com/fr-fr/game/assassins-creed/shadows" target="_blank">Assassin's Creed Shadows</a>
                 </div>
 
-                <div class="col col-md-3 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
-                    <img src="assets/svg/camera-fill.svg" alt="camera-fill" width="30" height="30">
-                    <h4 class="mb-0">Photographie</h4>
+                <div class="btn dropdown-toggle dropdown-toggle-split col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale text-white" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-camera-reels-fill h3 m-0"></i>
+                    <h4 class="mb-0">Cinéma</h4>
+                </div>
+                <div class="dropdown-menu bg-dark w-auto" aria-labelledby="dropdownMenuButton">
+                    <a class="dropdown-item text-success" href="https://www.marvel.com/movies" target="_blank">Marvel Cinematic Universe</a>
+                    <a class="dropdown-item text-success" href="https://johnwick.movie/" target="_blank">John Wick</a>
+                    <a class="dropdown-item text-success" href="https://pear-pop.com/univers/MONSTERVERSE/viewingOrder/fr" target="_blank">Monster Universe</a>
                 </div>
 
-                <div class="col col-md-5 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
+                <div class="col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale">
+                    <i class="bi bi-camera-fill h3 m-0"></i>
+                    <a class="mb-0 h4" href="https://www.instagram.com/odyzoo/" target="_blank">Photographie</a>
+                </div>
+
+                <div class="col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale icons-white">
                     <img src="assets/png/paws.png" alt="paws" width="30" height="30">
                     <h4 class="mb-0">Animaux & nature</h4>
                 </div>
 
-                <div class="col col-md-5 d-flex align-items-center gap-2 border border-success rounded p-2 mx-2">
-                    <img src="assets/svg/airplane-fill.svg" alt="airplane-fill" width="30" height="30">
+                <div class="col col-auto d-flex align-items-center d-flex justify-content-around gap-2 border border-success rounded p-2 mx-2 green-upscale">
+                    <i class="bi bi-airplane-fill h3 m-0"></i>
                     <h4 class="mb-0">Voyages & culture</h4>
                 </div>
             </div>
@@ -157,16 +182,16 @@
     </section>
 
     <section id="Compétences">
-        <h2 class="text-success">Mon parcours et mes compétences</h2>
+        <h2 class="text-success"><strong>Mon parcours et mes compétences</strong></h2>
         <p>
             Voici l'historique de mon parcours et de mes compétences que j'ai acquises au cours de mes études 
             et de mes expériences professionnelles:
         </p>
 
-        <div class="row g-3 mt-4">
-            <div class="col row bg-dark bg-opacity-50 d-flex align-items-center gap-2 glow-border rounded p-2 mx-2">
-                <div class="col d-flex align-items-center gap-2">
-                    <img src="assets/svg/flask-fill.svg" alt="flask-fill" width="30" height="30">
+        <div class="row g-3 mt-4 justify-content-around">
+            <div class="col-lg-5 col-md-5 col-sm-5 row bg-dark bg-opacity-50 d-flex align-items-center gap-2 glow-border rounded p-2 mx-2 mb-5 upscale">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-flask-fill h3 m-0"></i>
                     <h4 class="mb-0"><a href="https://www.saintstanislas.eu/stl-biotechnologie-saint-stanislas" target="_blank" class="text-success">Sciences et Technologies de Laboratoire</a></h4>
                 </div>
                 <p>Au <a href="https://www.saintstanislas.eu/" target="_blank" class="text-white">lycée Saint Stanislas</a> à Nantes / 2017 à 2020</p>
@@ -180,9 +205,9 @@
                 </ul>
             </div>
 
-            <div class="col row bg-dark bg-opacity-50 d-flex align-items-center gap-2 glow-border rounded p-2 mx-2">
-                <div class="col d-flex align-items-center gap-2">
-                    <img src="assets/svg/person-wheelchair.svg" alt="person-wheelchair" width="30" height="30">
+            <div class="col-lg-5 col-md-5 col-sm-5 row bg-dark bg-opacity-50 d-flex align-items-center gap-2 glow-border rounded p-2 mx-2 mb-5 upscale">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-person-wheelchair h3 m-0"></i>
                     <h4 class="mb-0"><a href="https://www.greta-cfa-paysdelaloire.fr/nos-formations/produit/greta-cfa-loire-atlantique/deaes/reze-goussier/action-2/" target="_blank" class="text-success">Assistant Educatif et Social</a></h4>
                 </div>
                 <p>
@@ -198,13 +223,13 @@
                 </ul>
             </div>
 
-            <div class="col row bg-dark bg-opacity-50 d-flex align-items-center gap-2 glow-border rounded p-2 mx-2">
-                <div class="col d-flex align-items-center gap-2">
+            <div class="col-lg-5 col-md-5 col-sm-5 row bg-dark bg-opacity-50 d-flex align-items-center gap-2 glow-border rounded p-2 mx-2 mb-5 upscale">
+                <div class="d-flex align-items-center gap-2 icons-white">
                     <img src="assets/svg/globe-europe-africa.svg" alt="globe-europe-africa" width="30" height="30">
                     <h4 class="mb-0"><a href="https://sciences-techniques.univ-nantes.fr/formations/licences-generales/licence-sciences-de-la-vie-et-de-la-terre" target="_blank" class="text-success">Faculté de Biologie, Géosciences et Chimie </a></h4>
                 </div>
                 <p>
-                    A la <a href="https://sciences-technologie.univ-nantes.fr/" target="_blank" class="text-white">faculté des sciencesde Nantes</a> à Rezé / 2021 à 2023
+                    A la <a href="https://sciences-technologie.univ-nantes.fr/" target="_blank" class="text-white">faculté des sciences de Nantes</a> à Rezé / 2021 à 2023
                 </p>
                 <p>
                     J'ai acquis des notions sur l'ensemble des domaines scientifiques de la vie, de l'environnement et physique/chimie.
@@ -216,10 +241,10 @@
                 </ul>
             </div>
 
-            <div class="col row bg-dark bg-opacity-50 d-flex align-items-center gap-2 glow-border rounded p-2 mx-2">
-                <div class="col d-flex align-items-center gap-2">
+            <div class="col-lg-5 col-md-5 col-sm-5 row bg-dark bg-opacity-50 d-flex align-items-center gap-2 glow-border rounded p-2 mx-2 mb-5 upscale">
+                <div class="d-flex align-items-center gap-2 icons-white">
                     <img src="assets/svg/gorilla.svg" alt="gorilla" width="30" height="30">
-                    <h4 class="mb-0">Service civique au CVFSE et stages en parcs zoologiques</h4>
+                    <h4 class="mb-0 text-success">Service civique au CVFSE et stages en parcs zoologiques</h4>
                 </div>
                 <p>
                     Au <a href="https://cvfse-nantes.wixsite.com/centre-faune-sauvage" target="_blank" class="text-white">Centre Vétérinaire de la Faune Sauvage et des Ecosystèmes (CVFSE)</a> à Nantes / 2024 <br>
@@ -231,17 +256,74 @@
                     J'ai également appris à travailler en équipe et à m'adapter à différents environnements de travail.
                 </p>
                 <ul class="ms-3">
-                    <li><strong>Mis en oeuvre des processus </strong></li>
-                    <li><strong>Compréhension des processus géologiques</strong></li>
-                    <li><strong>Recherches théoriques de phénomènes physico-chimiques</strong></li>
+                    <li><strong>Mise en oeuvre des processus de soins animaliers</strong></li>
+                    <li><strong>Sens de la priorisation</strong></li>
+                    <li><strong>Gestion du stress</strong></li>
                 </ul>
             </div>
+
+            <div class="col-lg-5 col-md-5 col-sm-5 row bg-dark bg-opacity-50 d-flex align-items-center gap-2 glow-border rounded p-2 mx-2 mb-5 upscale">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-code-square h3 m-0"></i>
+                    <h4 class="mb-0 text-success"><a href="https://www.studi.com/fr/formation/data-ia/graduate-developpeur-ia" target="_blank" class="text-success">Developpement Web et Web Mobile + IA</a></h4>
+                </div>
+                <p>
+                    Dans l'organisme de formation <a href="https://www.studi.com/fr" target="_blank" class="text-white">Studi</a> en distanciel / 2026 <br>
+                </p>
+                <p>
+                    J'apprends les différentes technologies et langages de programmation pour le développement web et web mobile, ainsi que les bases de l'intelligence artificielle.
+                </p>
+                <ul class="ms-3">
+                    <li><strong>Languages et technologies front-end: HTML, CSS, JavaScript, Bootstrap</strong></li>
+                    <li><strong>Languages et technologies back-end: SQL, PHP</strong></li>
+                    <li><strong>Maquettage et design: Figma</strong></li>
+                    <li><strong>Implémentation IA dans les pages web (en cours d'apprentissage)</strong></li>
+
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="Projets">
+        <h2 class="text-success"><strong>Mes projets</strong></h2>
+        <p class="h3 border border-4 rounded border-warning p-3 text-center m-5 upscale bg-warning bg-opacity-25">
+            En cours de développement
+        </p>
+    </section>
+
+    <section id="Contact">
+        <h2 class="text-success"><strong>Mes contacts et adresse</strong></h2>
+        <div class="row g-3 mt-4 justify-content-around">
+            <a type="button" class="btn btn-outline-success col col-auto d-flex align-items-center d-flex justify-content-around gap-2 rounded p-2 mx-2 green-upscale text-white" href='https://maps.app.goo.gl/ZwF5E2tLWGDpth6z9' target="_blank">
+                <i class="bi bi-pin-map-fill h3 m-0"></i>
+                <h4 class="mb-0">Adresse: Orvault 44700</h4>
+            </a>
+
+            <a type="button" class="btn btn-outline-success col col-auto d-flex align-items-center d-flex justify-content-around gap-2 rounded p-2 mx-2 green-upscale text-white" href='tel:+33610405893' target="_blank">
+                <i class="bi bi-telephone-fill h3 m-0"></i>
+                <h4 class="mb-0">Téléphone: +33 6 10 40 58 93</h4>
+            </a>
+
+            <a type="button" class="btn btn-outline-success col col-auto d-flex align-items-center d-flex justify-content-around gap-2 rounded p-2 mx-2 green-upscale text-white" href='mailto:alexandre.luc.lafont@gmail.com' target="_blank">
+                <i class="bi bi-envelope-at-fill h3 m-0"></i>
+                <h4 class="mb-0">Mail: alexandre.luc.lafont@gmail.com</h4>
+            </a>
+
+            <a type="button" class="btn btn-outline-success col col-auto d-flex align-items-center d-flex justify-content-around gap-2 rounded p-2 mx-2 green-upscale text-white" href='https://www.linkedin.com/in/alexandre-lafont-25b3b82a4/' target="_blank">
+                <i class="bi bi-linkedin h3 m-0"></i>
+                <h4 class="mb-0">Linkedin</h4>
+            </a>
+
+            <a type="button" class="btn btn-outline-success col col-auto d-flex align-items-center d-flex justify-content-around gap-2 rounded p-2 mx-2 green-upscale text-white" href='https://github.com/Alexandre-Lafont/' target="_blank">
+                <i class="bi bi-github h3 m-0"></i>
+                <h4 class="mb-0">GitHub</h4>
+            </a>
         </div>
     </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-<script src="assets/js/main.js"></script>
+<script src="/assets/js/main.js"></script>
 
 </body>
 
